@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "شركة خالد صقر لتأجير السيارات"
+version = "1.0.0"
+id = "artifacts/khaled-saqr"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24354
+
+[services.development]
+run = "pnpm --filter @workspace/khaled-saqr run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/khaled-saqr", "run", "build" ]
+publicDir = "artifacts/khaled-saqr/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24354"
+BASE_PATH = "/"
